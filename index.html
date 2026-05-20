@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeyControl - Agendamento de Chaves</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>KeyControl</h1>
+            <p>Sistema de Controle e Agendamento de Chaves - LogiTech S.A.</p>
+        </header>
+
+        <section class="form-section">
+            <h2>Registrar Movimentação</h2>
+            <form id="keyForm">
+                <div class="form-group">
+                    <label for="setor">Setor:</label>
+                    <input type="text" id="setor" placeholder="Ex: TI, RH, Financeiro" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sala">Sala:</label>
+                    <input type="text" id="sala" placeholder="Ex: Lab 01, Reunião A" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="responsavel">Responsável:</label>
+                    <input type="text" id="responsavel" placeholder="Nome de quem retirou" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Turno:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="turno" value="Manhã" checked> Manhã</label>
+                        <label><input type="radio" name="turno" value="Tarde"> Tarde</label>
+                        <label><input type="radio" name="turno" value="Noite"> Noite</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="horaRetirada">Hora de Retirada:</label>
+                        <input type="time" id="horaRetirada" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="horaEntrega">Hora de Entrega:</label>
+                        <input type="time" id="horaEntrega" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="btnCadastrar">Cadastrar</button>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <h2>Registros de Agendamentos</h2>
+            <div class="table-container">
+                <table id="recordsTable">
+                    <thead>
+                        <tr>
+                            <th>Setor</th>
+                            <th>Sala</th>
+                            <th>Responsável</th>
+                            <th>Turno</th>
+                            <th>Retirada</th>
+                            <th>Entrega</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
